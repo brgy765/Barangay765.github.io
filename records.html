@@ -69,7 +69,7 @@
     </div>
     <div class="container">
       <h1>📂 Barangay Records</h1>
-      <button class="button" onclick="toggleCOA()">📊 COA Reports</button>
+      <button class="button" id="coaButton" onclick="toggleCOA()">▶ 📊 COA Reports</button>
       <div id="coaSection" style="display:none;">
         <div class="folder" onclick="toggle2018()">► 📁 2018</div>
           <div id="year2018" style="display:none;">
@@ -90,7 +90,7 @@
         <div class="folder"><p>► 📁 2025</p></div>
         <div class="folder"><p>► 📁 2026</p></div>
       </div>
-      <button class="button" onclick="toggleBudget()">💰 Budget Reports</button>
+      <button class="button" id="budgetButton" onclick="toggleBudget()">▶ 💰 Budget Reports</button>
       <div id="budgetSection" style="display:none;">
         <div class="folder" onclick="toggle2018()">► 📁 2018</div>
           <div id="year2018" style="display:none;">
@@ -111,7 +111,7 @@
         <div class="folder"><p>► 📁 2025</p></div>
         <div class="folder"><p>► 📁 2026</p></div>
       </div>
-      <button class="button" onclick="toggleOrdinances()">🧾 Ordinances</button>
+      <button class="button" id="ordinancesButton" onclick="toggleOrdinances()">▶ 🧾 Ordinances</button>
       <div id="ordinancesSection" style="display:none;">
         <div class="folder" onclick="toggle2018()">► 📁 2018</div>
           <div id="year2018" style="display:none;">
@@ -132,7 +132,7 @@
         <div class="folder"><p>► 📁 2025</p></div>
         <div class="folder"><p>► 📁 2026</p></div>
       </div>
-      <button class="button" onclick="toggleResolutions()">📋 Resolutions</button>
+      <button class="button" id="resolutionsButton" onclick="toggleResolutions()">▶ 📋 Resolutions</button>
       <div id="resolutionsSection" style="display:none;">
         <div class="folder" onclick="toggle2018()">► 📁 2018</div>
           <div id="year2018" style="display:none;">
@@ -153,7 +153,7 @@
         <div class="folder"><p>► 📁 2025</p></div>
         <div class="folder"><p>► 📁 2026</p></div>
       </div>
-      <button class="button" onclick="toggleHistoricals()">📜 Historicals</button>
+      <button class="button" id="historicalsButton" onclick="toggleHistoricals()">▶ 📜 Historicals</button>
       <div id="historicalsSection" style="display:none;">
         <div class="folder" onclick="toggle2018()">► 📁 General</div>
           <div id="year2018" style="display:none;">
@@ -170,46 +170,61 @@
     <script>
       function toggleCOA(){
         var section = document.getElementById("coaSection");
+        var button = document.getElementById("coaButton");
         if(section.style.display == "none"){
           section.style.display = "block";
+          button.innerHTML = "▼ 📊 COA Reports";
         } else {
           section.style.display = "none";
+          button.innerHTML = "▶ 📊 COA Reports";
         }
       }
 
       function toggleBudget(){
         var section = document.getElementById("budgetSection");
+        var button = document.getElementById("budgetButton");
         if(section.style.display == "none"){
           section.style.display = "block";
+          button.innerHTML = "▼ 💰 Budget Reports";
         } else {
           section.style.display = "none";
+          button.innerHTML = "▶ 💰 Budget Reports";
         }
       }
 
       function toggleOrdinances(){
         var section = document.getElementById("ordinancesSection");
+        var button = document.getElementById("ordinancesButton");
         if(section.style.display == "none"){
           section.style.display = "block";
+          button.innerHTML = "▼ 🧾 Ordinances";
         } else {
           section.style.display = "none";
+          button.innerHTML = "▶ 🧾 Ordinances";
         }
       }
 
       function toggleResolutions(){
         var section = document.getElementById("resolutionsSection");
+        var button = document.getElementById("resolutionsButton");
         if(section.style.display == "none"){
           section.style.display = "block";
+          button.innerHTML = "▼ 📋 Resolutions";
         } else {
           section.style.display = "none";
+          button.innerHTML = "▶ 📋 Resolutions";
         }
       }
 
       function toggleHistoricals(){
         var section = document.getElementById("historicalsSection");
+        var button = document.getElementById("historicalsButton");
         if(section.style.display == "none"){
           section.style.display = "block";
+          button.innerHTML = "▼ 📜 Historicals";
         } else {
           section.style.display = "none";
+          button.innerHTML = "▶ 📜 Historicals";
         }
       }
 
